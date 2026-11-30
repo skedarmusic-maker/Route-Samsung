@@ -737,7 +737,7 @@ export default function SpreadsheetEditor({
           totalVisitas,
           totalDiasUteis: rebuiltDays.filter(d => d.lojas.length > 0).length,
           totalEstimatedKM: Math.round(totalKm * 10) / 10,
-          estimatedCost: Math.round(totalKm * 0.95 * 100) / 100,
+          estimatedCost: Math.round(totalKm * 0.80 * 100) / 100,
           roteiro: rebuiltDays,
         };
 
