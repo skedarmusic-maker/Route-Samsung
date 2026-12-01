@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { alteraaiAdminSupabase } from '@/lib/alteraaiSupabase';
+import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { CONSULTORES_EMAIL_MAP, resolveUserByEmail } from '@/lib/consultoresAuth';
 import { MONDAY_VALIDACAO_CONFIG } from '@/lib/mondayValidacaoConfig';
 import { syncVisitsToMonday, MondaySyncVisitInput } from '@/lib/mondaySync';
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
       : user.consultor!;
 
     // Fetch distinct versions available for this consultant (or all if admin)
-    const { data: versaoRows, error: verErr } = await alteraaiAdminSupabase
+    const { data: versaoRows, error: verErr } = await supabaseAdmin
       .from('jp_validacoes')
       .select('versao_id, versao_nome, mes, ano, enviado_em')
       .order('enviado_em', { ascending: false })
@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
       return 0;
     });
 
-    const { data: validacao, error: valErr } = await alteraaiAdminSupabase
+    const { data: validacao, error: valErr } = await supabaseAdmin
       .from('jp_validacoes')
       .select('*')
       .eq('versao_id', requestedVersaoId)
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { data: existing, error: fetchErr } = await alteraaiAdminSupabase
+    const { data: existing, error: fetchErr } = await supabaseAdmin
       .from('jp_validacoes')
       .select('*')
       .eq('id', id)
@@ -183,7 +183,7 @@ export async function POST(req: NextRequest) {
     const novoStatus =
       reavaliar > 0 ? 'Com Apontamentos' : pendentes === 0 ? 'Validado' : 'Em Andamento';
 
-    const { data: updated, error: updErr } = await alteraaiAdminSupabase
+    const { data: updated, error: updErr } = await supabaseAdmin
       .from('jp_validacoes')
       .update({
         status: novoStatus,

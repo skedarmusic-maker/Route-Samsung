@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
-import { alteraaiAdminSupabase } from '@/lib/alteraaiSupabase';
+import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { syncVisitsToMonday, MondaySyncVisitInput } from '@/lib/mondaySync';
 
 // GET: Retorna o status de validação dos consultores para uma versão específica
@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const versao_id = searchParams.get('versao_id');
 
-    let query = alteraaiAdminSupabase
+    let query = supabaseAdmin
       .from('jp_validacoes')
       .select('*')
       .order('enviado_em', { ascending: false });
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({
           success: false,
           tableNotFound: true,
-          message: 'Tabela public.jp_validacoes ainda não foi criada no Supabase do Alteraai.',
+          message: 'Tabela public.jp_validacoes ainda não foi criada no Supabase.',
           validacoes: []
         });
       }
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       });
 
       // Verificar se já existe validação desta versão para este consultor
-      const { data: existente } = await alteraaiAdminSupabase
+      const { data: existente } = await supabaseAdmin
         .from('jp_validacoes')
         .select('id, status, roteiro')
         .eq('versao_id', versao_id)
@@ -134,14 +134,14 @@ export async function POST(req: NextRequest) {
 
       if (existente && existente.id) {
         // Atualiza o rascunho com a nova versão enviada
-        const { error } = await alteraaiAdminSupabase
+        const { error } = await supabaseAdmin
           .from('jp_validacoes')
           .update(payload)
           .eq('id', existente.id);
         saveError = error;
       } else {
         // Insere novo registro de validação
-        const { error } = await alteraaiAdminSupabase
+        const { error } = await supabaseAdmin
           .from('jp_validacoes')
           .insert([payload]);
         saveError = error;
@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({
             success: false,
             tableNotFound: true,
-            message: 'A tabela public.jp_validacoes ainda não foi criada no Supabase do Alteraai. Por favor, execute o script SQL no editor do Supabase antes de enviar.'
+            message: 'A tabela public.jp_validacoes ainda não foi criada no Supabase. Por favor, execute o script SQL no editor do Supabase antes de enviar.'
           }, { status: 400 });
         }
         erros.push(`${r.consultor}: ${saveError.message}`);
@@ -170,7 +170,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `${consultoresEnviados.length} roteiro(s) enviado(s) com sucesso para validação no Alteraai!`,
+      message: `${consultoresEnviados.length} roteiro(s) enviado(s) com sucesso para validação no Painel Monday!`,
       consultoresEnviados,
       erros: erros.length > 0 ? erros : undefined
     });
@@ -206,7 +206,7 @@ export async function PATCH(req: NextRequest) {
       updatePayload.status_gestor = status_gestor;
     }
 
-    let { data, error } = await alteraaiAdminSupabase
+    let { data, error } = await supabaseAdmin
       .from('jp_validacoes')
       .update(updatePayload)
       .eq('id', id)
@@ -220,7 +220,7 @@ export async function PATCH(req: NextRequest) {
         roteiro,
         updated_at: new Date().toISOString()
       };
-      const retry = await alteraaiAdminSupabase
+      const retry = await supabaseAdmin
         .from('jp_validacoes')
         .update(safePayload)
         .eq('id', id)

@@ -286,9 +286,12 @@ function ValidarContent() {
 
       setValidacao(json.validacao);
       const syncedCount = json.mondaySync?.synced ?? 0;
+      const syncSkipped = Boolean(json.mondaySync?.skipped);
       setSaveBanner({
         type: 'success',
-        text: `Validação registrada! ${syncedCount} visita(s) sincronizada(s) em tempo real com o painel no Monday.`,
+        text: syncSkipped
+          ? 'Validação salva com sucesso! (Sincronização automática com o Monday aguarda configuração de MONDAY_API_TOKEN na Vercel.)'
+          : `Validação registrada! ${syncedCount} visita(s) sincronizada(s) em tempo real com o painel no Monday.`,
       });
     } catch (err: any) {
       setSaveBanner({ type: 'error', text: err.message || 'Erro ao enviar validação.' });
