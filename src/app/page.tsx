@@ -2015,7 +2015,7 @@ export default function ConfigurationPanel() {
         
         if (errorL) throw errorL;
         
-        const forbiddenClients = ['A.DIAS', 'DUFRIO', 'UNIAR'];
+        const forbiddenClients = ['A.DIAS', 'DUFRIO'];
         const mappedLojas = (dataL || [])
           .filter(l => {
             if (l.cliente && forbiddenClients.includes(l.cliente.toUpperCase().trim())) return false;

@@ -87,7 +87,7 @@ const ROTA_BY_CONSULTOR: Record<string, string> = {
   'GIOVANNA MENDES': 'SPI_1',
 };
 
-const FORBIDDEN_BRANDS = ['DUFRIO', 'UNIAR', 'A.DIAS'];
+const FORBIDDEN_BRANDS = ['DUFRIO', 'A.DIAS'];
 
 function computeDayOfWeek(dateStr: string): string {
   if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
@@ -410,7 +410,7 @@ export default function SpreadsheetEditor({
 
       // 1. Lojas proibidas
       if (FORBIDDEN_BRANDS.some(b => upperAll.includes(b))) {
-        issues.push({ level: 'error', label: 'PROIBIDO: DUFRIO/UNIAR' });
+        issues.push({ level: 'error', label: 'PROIBIDO: DUFRIO/A.DIAS' });
       }
 
       // 1b. HAVAN permitida apenas para Márcio
@@ -762,7 +762,7 @@ export default function SpreadsheetEditor({
     if (!selectedVersaoId) return;
     if (totalErrors > 0) {
       const ok = window.confirm(
-        `Atenção: Existem ${totalErrors} alerta(s) crítico(s) de regra (ex: Dufrio/Uniar, Rodízio SP ou Webcontinental).\n\nDeseja salvar mesmo assim?`
+        `Atenção: Existem ${totalErrors} alerta(s) crítico(s) de regra (ex: Dufrio/A.Dias, Rodízio SP ou Webcontinental).\n\nDeseja salvar mesmo assim?`
       );
       if (!ok) return;
     }
@@ -1534,7 +1534,7 @@ export default function SpreadsheetEditor({
         )}
       </div>
 
-      {/* Modal Rápido de Troca de PDV (Bloqueia Dufrio/Uniar na origem) */}
+      {/* Modal Rápido de Troca de PDV (Bloqueia Dufrio/A.Dias na origem) */}
       {activePickerRow && (
         <div className="fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4">
           <div className="bg-white border-2 border-slate-900 w-full max-w-2xl shadow-2xl flex flex-col max-h-[85vh]">
@@ -1544,7 +1544,7 @@ export default function SpreadsheetEditor({
                   Substituir Loja · {activePickerRow.consultor} · {activePickerRow.data.split('-').reverse().join('/')} ({activePickerRow.diaSemana})
                 </p>
                 <h3 className="text-sm font-black mt-0.5">
-                  Selecione o novo PDV (Redes Dufrio / Uniar bloqueadas automaticamente)
+                  Selecione o novo PDV (Redes Dufrio / A.Dias bloqueadas automaticamente)
                 </h3>
               </div>
               <button

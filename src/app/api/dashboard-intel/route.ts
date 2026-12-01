@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     const { data: lojasRaw, error: errorL } = await query;
     if (errorL) throw errorL;
 
-    const forbiddenClients = ['A.DIAS', 'DUFRIO', 'UNIAR'];
+    const forbiddenClients = ['A.DIAS', 'DUFRIO'];
     const lojas = (lojasRaw || [])
       .filter(l => {
         if (l.cliente && forbiddenClients.includes(l.cliente.toUpperCase().trim())) return false;

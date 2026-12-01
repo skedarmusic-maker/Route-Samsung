@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { alteraaiAdminSupabase } from '@/lib/alteraaiSupabase';
+import { syncVisitsToMonday, MondaySyncVisitInput } from '@/lib/mondaySync';
 
 // GET: Retorna o status de validação dos consultores para uma versão específica
 export async function GET(req: NextRequest) {
@@ -235,10 +236,29 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
 
+    // Sincronizar decisões do gestor com o board no Monday (se houver monday_item_id)
+    const toSync: MondaySyncVisitInput[] = [];
+    for (const dia of Array.isArray(roteiro) ? roteiro : []) {
+      for (const loja of dia.lojas || []) {
+        if (loja.monday_item_id && (loja.decisao_gestor || loja.status_validacao === 'reavaliar')) {
+          toSync.push({
+            monday_item_id: String(loja.monday_item_id),
+            status_validacao: loja.status_validacao,
+            motivo_categoria: loja.motivo_categoria || null,
+            observacao: loja.observacao || '',
+            decisao_gestor: loja.decisao_gestor || null,
+            obs_gestor: loja.obs_gestor || '',
+          });
+        }
+      }
+    }
+    const mondaySync = toSync.length > 0 ? await syncVisitsToMonday(toSync) : { synced: 0, failed: 0, skipped: false };
+
     return NextResponse.json({
       success: true,
       message: 'Avaliação do gestor salva com sucesso!',
-      validacao: data
+      validacao: data,
+      mondaySync,
     });
   } catch (err: any) {
     console.error('Erro no PATCH /api/validacao:', err);
