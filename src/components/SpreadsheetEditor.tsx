@@ -242,7 +242,8 @@ export default function SpreadsheetEditor({
       const targetVid =
         preferredVersaoId && listVersoes.some(v => v.id === preferredVersaoId)
           ? preferredVersaoId
-          : listVersoes.find(v => v.id === 'v-janeiro-2027-v1')?.id ||
+          : listVersoes.find(v => v.id === 'v-janeiro-2027-v2')?.id ||
+            listVersoes.find(v => v.id === 'v-janeiro-2027-frigelar-1x')?.id ||
             listVersoes[0]?.id ||
             '';
 
@@ -306,11 +307,11 @@ export default function SpreadsheetEditor({
           (dia.lojas || []).forEach((loja: any, idx: number) => {
             const nomePdv = loja.nome_pdv || '';
             const code = loja.codigo || extractStoreCode(nomePdv);
-            const catMatch = catalog.find(
-              c =>
-                (code && c.codigo === code && normalize(c.uf) === normalize(loja.uf || '')) ||
-                normalize(c.nome_pdv) === normalize(nomePdv)
-            );
+            const catMatch =
+              catalog.find(c => loja.cnpj && c.cnpj && String(c.cnpj).replace(/\D/g, '') === String(loja.cnpj).replace(/\D/g, '')) ||
+              catalog.find(c => nomePdv && normalize(c.nome_pdv) === normalize(nomePdv)) ||
+              catalog.find(c => code && c.codigo === code && loja.cidade && normalize(c.cidade) === normalize(loja.cidade)) ||
+              catalog.find(c => code && c.codigo === code && normalize(c.uf) === normalize(loja.uf || ''));
 
             flatRows.push({
               uid: `${rot.id}-${dataStr}-${idx}-${Math.random().toString(36).slice(2, 7)}`,
@@ -708,7 +709,8 @@ export default function SpreadsheetEditor({
           let prevLng = 0;
           d.lojas.forEach((l: any) => {
             totalVisitas += 1;
-            if (l.codigo) uniqueCodes.add(l.codigo);
+            const storeKey = l.cnpj || l.nome_pdv || l.codigo;
+            if (storeKey) uniqueCodes.add(storeKey);
             const leg =
               l.tipo === 'viagem'
                 ? 110
@@ -909,7 +911,7 @@ export default function SpreadsheetEditor({
       }
       const item = byCons.get(r.consultor)!;
       item.visitas += 1;
-      item.lojas.add(r.codigo || r.nome_pdv);
+      item.lojas.add(r.cnpj || r.nome_pdv || r.codigo);
       item.dias.add(r.data);
       if (r.tipo === 'viagem') item.viagens += 1;
     });

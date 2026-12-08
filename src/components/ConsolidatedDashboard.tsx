@@ -23,6 +23,9 @@ interface RoteiroSalvo {
   consultor: string;
   mes: number;
   ano: number;
+  cenario?: string;
+  versao_id?: string;
+  versao_nome?: string;
   status: string;
   created_at: string;
   dados_roteiro: any;
@@ -35,7 +38,17 @@ interface ConsolidatedDashboardProps {
   onSelectRoteiro: (dados: any) => void;
 }
 
+const MESES_EXTENSO = [
+  '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+];
+const MESES_CURTO = [
+  '', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'
+];
+
 const MES_OPCOES = [
+  { id: '11', label: 'Novembro/2026 (Vexpenses)', short: 'Nov/26' },
   { id: '10', label: 'Outubro/2026 (Vexpenses Aprovado)', short: 'Out/26' },
   { id: '09', label: 'Setembro/2026 (Vexpenses + QT380)', short: 'Set/26' },
   { id: '08', label: 'Agosto/2026 (Vexpenses)', short: 'Ago/26' },
@@ -81,6 +94,15 @@ export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar,
   const mesAtualInfo = useMemo(() => {
     return MES_OPCOES.find(m => m.id === mesComparacao) || MES_OPCOES[0];
   }, [mesComparacao]);
+
+  const jpMeta = useMemo(() => {
+    const mesNum = Number(roteiros[0]?.mes || roteiros[0]?.dados_roteiro?.mes || 10);
+    const anoNum = Number(roteiros[0]?.ano || roteiros[0]?.dados_roteiro?.ano || 2026);
+    const label = `${MESES_EXTENSO[mesNum] || `Mês ${mesNum}`}/${anoNum}`;
+    const short = `${MESES_CURTO[mesNum] || String(mesNum).padStart(2, '0')}/${String(anoNum).slice(2)}`;
+    const versaoTag = roteiros[0]?.versao_nome || roteiros[0]?.dados_roteiro?.versao_nome || roteiros[0]?.cenario || label;
+    return { mesNum, anoNum, label, short, versaoTag };
+  }, [roteiros]);
 
   const pastMonthStats = useMemo(() => {
     const data = (despesasHistoricasMeses as any)[mesComparacao] || {};
@@ -315,10 +337,9 @@ export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar,
   const exportDynamicExpensesHTML = () => {
     const mesLabel = mesAtualInfo.label;
     const mesShort = mesAtualInfo.short;
-    const jpMes = roteiros[0]?.mes ? String(roteiros[0]?.mes).padStart(2, '0') : '10';
-    const jpAno = roteiros[0]?.ano || 2026;
-    const jpLabel = `Outubro/${jpAno}`;
-    const jpShort = `Out/${String(jpAno).slice(2)}`;
+    const jpLabel = jpMeta.label;
+    const jpShort = jpMeta.short;
+    const jpVersaoTag = jpMeta.versaoTag;
 
     // Monta dados consolidados por consultor para comparativo
     const comparisonRows = Object.entries(stats.consultorStats)
@@ -404,7 +425,7 @@ export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar,
           </div>
           <h1 class="text-2xl md:text-3xl font-black">Planejamento de Rotas (JP) vs Histórico Real</h1>
           <p class="text-blue-200 text-sm mt-1">
-            Projeção: <span class="font-bold text-white">${jpLabel}</span> • Comparação Base: <span class="font-bold text-white">${mesLabel}</span>
+            Projeção: <span class="font-bold text-white">${jpLabel}</span> (${jpVersaoTag}) • Comparação Base: <span class="font-bold text-white">${mesLabel}</span>
           </p>
         </div>
         <div class="flex items-center gap-3 no-print">
@@ -1060,7 +1081,7 @@ export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar,
           </button>
           <div>
             <h1 className="text-xl font-black text-gray-900">Visão Geral Consolidada</h1>
-            <p className="text-xs text-gray-500 uppercase font-bold tracking-widest">Mês de Referência: {roteiros[0]?.mes}/{roteiros[0]?.ano}</p>
+            <p className="text-xs text-gray-500 uppercase font-bold tracking-widest">Referência: {jpMeta.label} • {jpMeta.versaoTag}</p>
           </div>
 
           <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-xl ml-4">
@@ -1156,9 +1177,9 @@ export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar,
                     <th className="px-5 py-3.5">Consultor</th>
                     <th className="px-3 py-3.5 text-center">Banco Horas</th>
                     <th className="px-3 py-3.5 text-center">Visitas</th>
-                    <th className="px-4 py-3.5 text-center bg-blue-50/60 text-blue-900">KM Out/26 (Est.)</th>
+                    <th className="px-4 py-3.5 text-center bg-blue-50/60 text-blue-900">KM {jpMeta.short} (Est.)</th>
                     <th className="px-4 py-3.5 text-center bg-gray-100/70 text-gray-700">KM {mesAtualInfo.short} (Real)</th>
-                    <th className="px-4 py-3.5 text-right bg-blue-50/60 text-blue-900">Custo Out/26 (Est.)</th>
+                    <th className="px-4 py-3.5 text-right bg-blue-50/60 text-blue-900">Custo {jpMeta.short} (Est.)</th>
                     <th className="px-4 py-3.5 text-right bg-gray-100/70 text-gray-700">Custo {mesAtualInfo.short} (Real)</th>
                     <th className="px-4 py-3.5 text-right">Variação R$</th>
                   </tr>
@@ -1446,7 +1467,7 @@ export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar,
                     <div className="p-4 bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl shadow-md border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-3">
                       <div>
                         <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase mb-1">
-                          Comparativo Direto com Planejamento JP (Out/26)
+                          Comparativo Direto com Planejamento JP ({jpMeta.short})
                         </div>
                         <h4 className="text-base font-black text-white">{selectedConsultorModal}</h4>
                         <p className="text-xs text-blue-200">

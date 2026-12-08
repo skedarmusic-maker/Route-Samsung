@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dash Custos Estimados — Dezembro/2026 (Ajustado Pós-E-mail 07/12)</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { margin: 0; background: #fff; color: #0f172a; font-size: 11px; }
+  .wrap { width: 100%; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+  .hdr { background: linear-gradient(135deg, #0f172a 0%, #1428A0 100%); color: #fff; padding: 18px 22px; }
+  .pill { display: inline-block; background: rgba(59,130,246,0.25); color: #bfdbfe; padding: 3px 10px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 19px; font-weight: 900; }
+  .sub { margin: 4px 0 0; color: #cbd5e1; font-size: 11px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 10px 12px; }
+  .kpi-lbl { font-size: 9px; text-transform: uppercase; font-weight: 800; color: #bfdbfe; letter-spacing: .04em; }
+  .kpi-val { font-size: 18px; font-weight: 900; margin: 3px 0 2px; color: #fff; }
+  .kpi-sub { font-size: 9.5px; color: #e2e8f0; }
+  .green { color: #4ade80 !important; }
+  .amber { color: #fcd34d !important; }
+  .sec { padding: 14px 20px; }
+  .sec-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sec-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #1e293b; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  th { background: #f1f5f9; color: #475569; font-size: 9px; text-transform: uppercase; letter-spacing: .04em; padding: 8px 8px; border-bottom: 2px solid #cbd5e1; text-align: left; }
+  td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; }
+  tfoot td { background: #eff6ff; font-weight: 900; border-top: 2px solid #1428A0; border-bottom: none; padding: 8px; }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .bold { font-weight: 700; color: #0f172a; }
+  .sub-tag { font-weight: 600; color: #64748b; font-size: 9.5px; }
+  .km-col { background: #eff6ff; color: #1d4ed8; font-weight: 800; }
+  .cost-col { background: #eff6ff; color: #0f172a; font-weight: 900; }
+  .hist-col { background: #f8fafc; color: #475569; font-weight: 700; }
+  .badge-green { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 5px; font-weight: 800; font-size: 9.5px; }
+  .badge-red { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 5px; font-weight: 800; font-size: 9.5px; }
+  .grid-brands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .mini-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; }
+  .mini-lbl { font-size: 9px; font-weight: 800; color: #64748b; text-transform: uppercase; }
+  .mini-val { font-size: 12px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+  .mini-sub { font-size: 9.5px; font-weight: 600; color: #64748b; }
+  .note { margin-top: 10px; background: #eff6ff; border-left: 4px solid #1428A0; padding: 8px 12px; font-size: 10px; color: #1e3a8a; border-radius: 4px; }
+  .ftr { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 8px 20px; display: flex; justify-content: space-between; font-size: 9px; color: #64748b; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="pill">PROTRADE MKT & SAMSUNG AC | DASH VISÃO EXECUTIVA DE CUSTOS</div>
+    <h1>Planejamento de Rotas (JP) vs Histórico Real — Dezembro/2026 (Ajustado Pós-E-mail 07/12)</h1>
+    <p class="sub">Versão: <b>Journey Dezembro - Aprovado (144 visitas)</b> • Base de Comparação: <b>Outubro/2026 (Vexpenses Real)</b> • Tarifa Reembolso KM: <b>R$ 0,80/km</b></p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-lbl">Investimento Total Estimado</div>
+        <div class="kpi-val">R$ 2.234,24</div>
+        <div class="kpi-sub">2.792,8 km planejados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Custo Histórico Real (Out/26)</div>
+        <div class="kpi-val">R$ 8.086,00</div>
+        <div class="kpi-sub">7.936,8 km realizados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Economia Estimada</div>
+        <div class="kpi-val green">-R$ 5.851,76</div>
+        <div class="kpi-sub">-72.4% vs Out/26</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Cobertura de Campo</div>
+        <div class="kpi-val">79 PDVs</div>
+        <div class="kpi-sub">144 Visitas (50 Frigelar • 20 POLOAR)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-title">Comparativo Individualizado de Custos & Deslocamentos por Consultor</div>
+      <div style="font-size:9.5px;font-weight:700;color:#1428A0;">5 Consultores Ativos • R$ 0,80/km</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Consultor / Rota</th>
+          <th class="center">PDVs</th>
+          <th class="center">Visitas</th>
+          <th class="center">Frigelar</th>
+          <th class="center" style="background:#dbeafe;color:#1e3a8a;">KM Plan. (Est.)</th>
+          <th class="center">KM Out/26 (Real)</th>
+          <th class="right" style="background:#dbeafe;color:#1e3a8a;">Custo Est. (R$)</th>
+          <th class="right">Custo Out/26 (Real)</th>
+          <th class="right">Variação vs Real</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">LUIZ FALCAO DE SOUZA NETO <span class="sub-tag">(NE_2)</span></td>
+          <td class="center">14</td>
+          <td class="center">28</td>
+          <td class="center">7</td>
+          <td class="center km-col">702,4 km</td>
+          <td class="center hist-col">1.361,2 km</td>
+          <td class="right cost-col">R$ 561,92</td>
+          <td class="right hist-col">R$ 1.158,97</td>
+          <td class="right"><span class="badge-green">-R$ 597,05</span></td>
+        </tr>
+        <tr>
+          <td class="bold">DIOGO DO NASCIMENTO SANTOS <span class="sub-tag">(RJ)</span></td>
+          <td class="center">15</td>
+          <td class="center">31</td>
+          <td class="center">10</td>
+          <td class="center km-col">692,4 km</td>
+          <td class="center hist-col">2.660,1 km</td>
+          <td class="right cost-col">R$ 553,92</td>
+          <td class="right hist-col">R$ 2.921,33</td>
+          <td class="right"><span class="badge-green">-R$ 2.367,41</span></td>
+        </tr>
+        <tr>
+          <td class="bold">GIOVANNA MENDES <span class="sub-tag">(SPI_1)</span></td>
+          <td class="center">11</td>
+          <td class="center">25</td>
+          <td class="center">8</td>
+          <td class="center km-col">684,1 km</td>
+          <td class="center hist-col">422,3 km</td>
+          <td class="right cost-col">R$ 547,28</td>
+          <td class="right hist-col">R$ 493,06</td>
+          <td class="right"><span class="badge-red">+R$ 54,22</span></td>
+        </tr>
+        <tr>
+          <td class="bold">MARCIO JOSE FLORES PEREIRA <span class="sub-tag">(SUL_1)</span></td>
+          <td class="center">12</td>
+          <td class="center">28</td>
+          <td class="center">13</td>
+          <td class="center km-col">402,4 km</td>
+          <td class="center hist-col">1.758,7 km</td>
+          <td class="right cost-col">R$ 321,92</td>
+          <td class="right hist-col">R$ 1.486,97</td>
+          <td class="right"><span class="badge-green">-R$ 1.165,05</span></td>
+        </tr>
+        <tr>
+          <td class="bold">LIEDY AQUINO GOMES DOS SANTOS <span class="sub-tag">(SPC1)</span></td>
+          <td class="center">27</td>
+          <td class="center">32</td>
+          <td class="center">12</td>
+          <td class="center km-col">311,5 km</td>
+          <td class="center hist-col">1.734,5 km</td>
+          <td class="right cost-col">R$ 249,20</td>
+          <td class="right hist-col">R$ 2.025,67</td>
+          <td class="right"><span class="badge-green">-R$ 1.776,47</span></td>
+        </tr></tbody>
+      <tfoot>
+        <tr>
+          <td>TOTAL FROTA (5 CONSULTORES)</td>
+          <td class="center">79</td>
+          <td class="center">144</td>
+          <td class="center">50</td>
+          <td class="center">2.792,8 km</td>
+          <td class="center">7.936,8 km</td>
+          <td class="right">R$ 2.234,24</td>
+          <td class="right">R$ 8.086,00</td>
+          <td class="right"><span class="badge-green">-R$ 5.851,76</span></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="sec-title" style="margin-top:12px;">Distribuição de Visitas por Rede Atendida</div>
+    <div class="grid-brands">
+        <div class="mini-card">
+          <div class="mini-lbl">FRIGELAR</div>
+          <div class="mini-val">50 vis <span class="mini-sub">(26 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">CLIMA RIO</div>
+          <div class="mini-val">38 vis <span class="mini-sub">(16 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">UNIAR / POLOAR</div>
+          <div class="mini-val">20 vis <span class="mini-sub">(16 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">CENTRAL AR</div>
+          <div class="mini-val">11 vis <span class="mini-sub">(5 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">FRIOPEÇAS</div>
+          <div class="mini-val">9 vis <span class="mini-sub">(4 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">HAVAN (RS)</div>
+          <div class="mini-val">5 vis <span class="mini-sub">(4 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">FERREIRA COSTA</div>
+          <div class="mini-val">4 vis <span class="mini-sub">(3 PDVs)</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-lbl">WEBCONTINENTAL</div>
+          <div class="mini-val">3 vis <span class="mini-sub">(1 PDVs)</span></div>
+        </div></div>
+    <div class="note">Inclui as 3 trocas solicitadas pela Manuela (14/12 Ferreira Costa Imbiribeira, 16/12 Central Ar Santos, 17/12 Clima Rio Campinas), com economia de -141 km na rota SPI_1.</div>
+  </div>
+
+  <div class="ftr">
+    <span>Protrade Marketing • Sistema de Roteirização Samsung AC</span>
+    <span>Valores baseados no cálculo de deslocamento ponto a ponto (R$ 0,80/km) — Custos atualizados pós-ajustes</span>
+  </div>
+</div>
+</body>
+</html>
