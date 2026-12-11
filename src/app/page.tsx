@@ -813,7 +813,7 @@ function PreviewRoteiro({ resultado, consultorInfo, lojasBase, initialCenario, o
   }, [resultado]);
 
   const [viewMode, setViewMode] = useState<'visualizacao' | 'eficiencia'>('visualizacao');
-  const [mesComparacao, setMesComparacao] = useState<string>('10');
+  const [mesComparacao, setMesComparacao] = useState<string>('11');
   const [isSaving, setIsSaving] = useState(false);
   const [showVersionModal, setShowVersionModal] = useState(false);
 
@@ -1380,6 +1380,7 @@ function PreviewRoteiro({ resultado, consultorInfo, lojasBase, initialCenario, o
             onChange={(e) => setMesComparacao(e.target.value)}
             className="px-3 py-1.5 bg-white border border-gray-300 rounded-xl text-xs font-bold text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
+            <option value="11">Novembro/2026 (Vexpenses Aprovado)</option>
             <option value="10">Outubro/2026 (Vexpenses Aprovado)</option>
             <option value="09">Setembro/2026 (Vexpenses + QT380)</option>
             <option value="08">Agosto/2026 (Vexpenses)</option>

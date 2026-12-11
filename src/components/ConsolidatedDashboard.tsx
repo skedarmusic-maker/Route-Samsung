@@ -48,7 +48,7 @@ const MESES_CURTO = [
 ];
 
 const MES_OPCOES = [
-  { id: '11', label: 'Novembro/2026 (Vexpenses)', short: 'Nov/26' },
+  { id: '11', label: 'Novembro/2026 (Vexpenses Aprovado)', short: 'Nov/26' },
   { id: '10', label: 'Outubro/2026 (Vexpenses Aprovado)', short: 'Out/26' },
   { id: '09', label: 'Setembro/2026 (Vexpenses + QT380)', short: 'Set/26' },
   { id: '08', label: 'Agosto/2026 (Vexpenses)', short: 'Ago/26' },
@@ -86,7 +86,7 @@ const ROTA_MAP: Record<string, string> = {
 };
 
 export default function ConsolidatedDashboard({ roteiros, consultores, onVoltar, onSelectRoteiro }: ConsolidatedDashboardProps) {
-  const [mesComparacao, setMesComparacao] = useState<string>('10');
+  const [mesComparacao, setMesComparacao] = useState<string>('11');
   const [showModalDespesas, setShowModalDespesas] = useState<boolean>(false);
   const [selectedConsultorModal, setSelectedConsultorModal] = useState<string>('todos');
   const [searchTermModal, setSearchTermModal] = useState<string>('');
