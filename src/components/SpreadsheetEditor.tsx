@@ -242,7 +242,8 @@ export default function SpreadsheetEditor({
       const targetVid =
         preferredVersaoId && listVersoes.some(v => v.id === preferredVersaoId)
           ? preferredVersaoId
-          : listVersoes.find(v => v.id === 'v-janeiro-2027-v2')?.id ||
+          : listVersoes.find(v => v.id === 'v-fevereiro-2027-v1')?.id ||
+            listVersoes.find(v => v.id === 'v-janeiro-2027-v2')?.id ||
             listVersoes.find(v => v.id === 'v-janeiro-2027-frigelar-1x')?.id ||
             listVersoes[0]?.id ||
             '';
@@ -424,9 +425,9 @@ export default function SpreadsheetEditor({
         issues.push({ level: 'error', label: 'RODÍZIO SP (Quarta)' });
       }
 
-      // 3. Araçatuba (Giovanna)
-      if (consNorm.includes('giovan') && cidNorm.includes('aracatuba')) {
-        issues.push({ level: 'error', label: 'PROIBIDO: ARAÇATUBA' });
+      // 3. Araçatuba (Giovanna): viagem permitida exceto às sextas-feiras
+      if (consNorm.includes('giovan') && cidNorm.includes('aracatuba') && diaNorm.includes('sexta')) {
+        issues.push({ level: 'error', label: 'VIAGEM NA SEXTA (ARAÇATUBA)' });
       }
 
       // 4. Webcontinental (Márcio)

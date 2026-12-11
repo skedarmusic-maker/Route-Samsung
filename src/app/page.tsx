@@ -2400,7 +2400,7 @@ export default function ConfigurationPanel() {
             </div>
             <button
               type="button"
-              onClick={() => setSpreadsheetMode({ open: true, versaoId: 'v-janeiro-2027-v2' })}
+              onClick={() => setSpreadsheetMode({ open: true, versaoId: 'v-fevereiro-2027-v1' })}
               className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm"
             >
               Abrir Planilha Online →
